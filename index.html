@@ -3,923 +3,1265 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050907">
+<meta name="description" content="Sufiyan Malik — Digital Marketer, SEO Specialist, Web Developer and Ads Expert.">
 
-<title>Sufiyan Malik | Digital Marketer</title>
+<title>Sufiyan Malik — Digital Growth & Creative</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+:root{
+  --bg:#050907;
+  --bg2:#090e0b;
+  --card:#0b120e;
+  --green:#00e599;
+  --green2:#00b878;
+  --white:#f4f8f5;
+  --muted:#89958e;
+  --border:rgba(255,255,255,.09);
+  --font:'DM Sans',sans-serif;
+  --heading:'Space Grotesk',sans-serif;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--font);
+  overflow-x:hidden;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+button{
+  font-family:inherit;
+}
+
+.container{
+  width:min(1160px,90%);
+  margin:auto;
+}
+
+::selection{
+  background:var(--green);
+  color:#000;
+}
+
+/* Background */
+
+.bg-glow{
+  position:fixed;
+  width:450px;
+  height:450px;
+  border-radius:50%;
+  filter:blur(130px);
+  opacity:.12;
+  pointer-events:none;
+  z-index:-1;
+}
+
+.glow1{
+  background:#00e599;
+  top:-200px;
+  left:-200px;
+}
+
+.glow2{
+  background:#00b878;
+  right:-200px;
+  bottom:-200px;
+}
+
+/* NAVBAR */
+
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(5,9,7,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-inner{
+  width:min(1200px,92%);
+  height:76px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.brand-icon{
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  border-radius:10px;
+  color:#00160e;
+  background:var(--green);
+  font-weight:800;
+  font-family:var(--heading);
+  font-size:14px;
+  box-shadow:0 0 20px #00e59933;
+}
+
+.brand-name{
+  font-family:var(--heading);
+  font-weight:700;
+  font-size:14px;
+}
+
+.brand-name small{
+  display:block;
+  font-family:var(--font);
+  color:var(--muted);
+  font-size:10px;
+  font-weight:400;
+  margin-top:3px;
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  border:1px solid var(--border);
+  border-radius:50px;
+  padding:5px;
+  background:#ffffff03;
+}
+
+.nav-links a{
+  display:block;
+  padding:10px 15px;
+  color:#a4afa8;
+  font-size:11px;
+  border-radius:50px;
+  transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+  background:var(--green);
+  color:#00150d;
+}
+
+.nav-contact{
+  border:1px solid #00e59955;
+  border-radius:50px;
+  padding:12px 20px;
+  font-size:11px;
+  transition:.3s;
+}
+
+.nav-contact:hover{
+  background:var(--green);
+  color:#00150d;
+}
+
+.menu-btn{
+  display:none;
+  background:none;
+  border:none;
+  color:white;
+  font-size:23px;
+  cursor:pointer;
+}
+
+/* BUTTONS */
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:13px 20px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:600;
+  transition:.3s;
+}
+
+.btn-green{
+  background:var(--green);
+  color:#00150d;
+  box-shadow:0 0 25px #00e59918;
+}
+
+.btn-green:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 25px #00e59944;
+}
+
+.btn-outline{
+  border:1px solid var(--border);
+  background:#ffffff04;
+}
+
+.btn-outline:hover{
+  border-color:var(--green);
+  transform:translateY(-3px);
+}
+
+/* HERO */
+
+.hero{
+  padding:140px 0 75px;
+  min-height:700px;
+  position:relative;
+}
+
+.hero-grid{
+  display:grid;
+  grid-template-columns:1fr .9fr;
+  align-items:center;
+  gap:30px;
+}
+
+.availability{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 13px;
+  border:1px solid #00e59922;
+  background:#00e59908;
+  border-radius:50px;
+  color:#a9b7ad;
+  font-size:10px;
+  margin-bottom:25px;
+}
+
+.dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px var(--green);
+  animation:blink 2s infinite;
+}
+
+.hero h1{
+  font-family:var(--heading);
+  font-size:clamp(48px,7vw,84px);
+  line-height:1.02;
+  letter-spacing:-4px;
+  font-weight:700;
+  margin-bottom:22px;
+}
+
+.green-text{
+  color:var(--green);
+}
+
+.hero-subtitle{
+  font-size:18px;
+  font-weight:600;
+  margin-bottom:14px;
+}
+
+.hero-desc{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  max-width:460px;
+  margin-bottom:26px;
+}
+
+.hero-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
 
-:root {
-    --bg: #08090d;
-    --card: #11131b;
-    --white: #f5f5f7;
-    --muted: #9699a8;
-    --purple: #a855f7;
-    --purple2: #7c3aed;
-    --cyan: #22d3ee;
-    --border: rgba(255,255,255,0.08);
+.stats{
+  display:flex;
+  gap:30px;
+  margin-top:40px;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.stat{
+  padding-left:12px;
+  border-left:1px solid var(--green);
 }
 
-html {
-    scroll-behavior: smooth;
+.stat h3{
+  font-family:var(--heading);
+  font-size:20px;
 }
 
-body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
+.stat p{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
 }
 
-/* Background glow */
+/* HERO VISUAL */
 
-body::before {
-    content: "";
-    position: fixed;
-    width: 500px;
-    height: 500px;
-    background: rgba(124,58,237,0.13);
-    filter: blur(140px);
-    top: -150px;
-    left: -100px;
-    pointer-events: none;
-    z-index: -1;
+.hero-visual{
+  height:460px;
+  position:relative;
+  display:grid;
+  place-items:center;
 }
 
-body::after {
-    content: "";
-    position: fixed;
-    width: 400px;
-    height: 400px;
-    background: rgba(34,211,238,0.07);
-    filter: blur(130px);
-    bottom: -100px;
-    right: -100px;
-    pointer-events: none;
-    z-index: -1;
+.visual-glow{
+  position:absolute;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  background:#00e59912;
+  border:1px solid #00e59918;
+  box-shadow:0 0 100px #00e5990c,inset 0 0 80px #00e5990c;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
+.visual-grid{
+  position:absolute;
+  inset:20px;
+  opacity:.2;
+  background-image:
+    linear-gradient(#00e59913 1px,transparent 1px),
+    linear-gradient(90deg,#00e59913 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:radial-gradient(circle,black,transparent 75%);
 }
 
-.container {
-    width: min(1150px, 90%);
-    margin: auto;
+.profile-card{
+  width:290px;
+  height:350px;
+  position:relative;
+  z-index:2;
+  border:1px solid #00e59922;
+  border-radius:15px;
+  background:linear-gradient(145deg,#111a14,#080c09);
+  overflow:hidden;
+  box-shadow:0 30px 90px #0009;
+  animation:float 5s ease-in-out infinite;
 }
 
-/* Navbar */
+.profile-top{
+  padding:18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.profile-top small{
+  color:var(--muted);
+  font-size:10px;
+}
+
+.profile-top span{
+  font-size:9px;
+  color:var(--green);
+}
+
+.profile-art{
+  height:220px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 50%,#00e5991c,transparent 65%);
+}
+
+.profile-art img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  opacity:.82;
+  filter:saturate(.75);
+}
+
+.profile-fallback{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  font-family:var(--heading);
+  font-size:95px;
+  font-weight:700;
+  color:#00e59919;
+  letter-spacing:-10px;
+}
+
+.profile-bottom{
+  padding:17px 20px;
+}
+
+.profile-bottom h3{
+  font-family:var(--heading);
+  font-size:16px;
+}
+
+.profile-bottom p{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
+.float-chip{
+  position:absolute;
+  z-index:5;
+  padding:13px 15px;
+  background:#0c1510;
+  border:1px solid #00e59933;
+  border-radius:10px;
+  box-shadow:0 10px 30px #0008;
+  animation:float 4s ease-in-out infinite;
+}
+
+.chip1{
+  top:40px;
+  right:0;
+}
+
+.chip2{
+  bottom:35px;
+  left:0;
+  animation-delay:1s;
+}
+
+.float-chip small{
+  color:var(--muted);
+  font-size:9px;
+}
+
+.float-chip h4{
+  color:var(--green);
+  font-size:13px;
+  margin-top:5px;
+}
+
+/* SECTION */
+
+section{
+  padding:90px 0;
+}
+
+.section-head{
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.section-label{
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:13px;
+}
+
+.section-title{
+  font-family:var(--heading);
+  font-size:clamp(30px,4vw,44px);
+  letter-spacing:-2px;
+  margin-bottom:13px;
+}
+
+.section-desc{
+  max-width:580px;
+  margin:auto;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* ABOUT */
 
-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-    background: rgba(8,9,13,0.75);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border);
+.about{
+  background:linear-gradient(180deg,transparent,#00e59904,transparent);
 }
 
-.navbar {
-    height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.about-grid{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:35px;
+  align-items:center;
 }
 
-.logo {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 25px;
-    font-weight: 700;
+.about-visual{
+  min-height:320px;
+  border:1px solid #00e59922;
+  border-radius:14px;
+  background:
+    radial-gradient(circle at 50% 40%,#00e59913,transparent 60%),
+    #0a100c;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
 }
 
-.logo span {
-    color: var(--purple);
+.about-monogram{
+  font-family:var(--heading);
+  font-size:100px;
+  font-weight:700;
+  letter-spacing:-10px;
+  color:#00e59916;
 }
 
-.nav-links {
-    display: flex;
-    gap: 35px;
-    list-style: none;
+.about-visual small{
+  color:var(--green);
+  font-size:10px;
+  letter-spacing:3px;
+  z-index:1;
 }
 
-.nav-links a {
-    color: #b6b6c4;
-    font-size: 14px;
-    transition: 0.3s;
+.about-content h2{
+  font-family:var(--heading);
+  font-size:34px;
+  letter-spacing:-1.5px;
+  margin-bottom:20px;
 }
 
-.nav-links a:hover {
-    color: white;
+.about-content p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+  margin-bottom:15px;
 }
 
-.nav-btn {
-    padding: 12px 20px;
-    border: 1px solid rgba(168,85,247,0.5);
-    border-radius: 10px;
-    color: white;
-    font-size: 13px;
-    transition: 0.3s;
+.about-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:22px;
 }
 
-.nav-btn:hover {
-    background: var(--purple2);
-    box-shadow: 0 0 25px rgba(168,85,247,0.3);
+.about-tags span{
+  padding:8px 11px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  font-size:10px;
+  color:#c4d0c8;
 }
 
-.menu-toggle {
-    display: none;
-    font-size: 25px;
-    background: none;
-    color: white;
-    border: none;
-    cursor: pointer;
+/* SERVICES */
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
 }
 
-/* Hero */
+.service-card{
+  background:linear-gradient(145deg,#0d150f,#080b09);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:23px 19px;
+  min-height:235px;
+  position:relative;
+  overflow:hidden;
+  transition:.35s;
+}
 
-.hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 130px 0 90px;
+.service-card:hover{
+  transform:translateY(-7px);
+  border-color:#00e59955;
+  box-shadow:0 10px 35px #00e5990a;
 }
 
-.hero-content {
-    max-width: 850px;
+.service-card::after{
+  content:"";
+  position:absolute;
+  width:100px;
+  height:100px;
+  background:#00e599;
+  filter:blur(70px);
+  opacity:0;
+  right:-30px;
+  bottom:-30px;
+  transition:.4s;
 }
 
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    border: 1px solid var(--border);
-    padding: 10px 16px;
-    border-radius: 50px;
-    color: #c8c8d4;
-    font-size: 13px;
-    margin-bottom: 28px;
-    background: rgba(255,255,255,0.02);
+.service-card:hover::after{
+  opacity:.1;
 }
 
-.dot {
-    width: 8px;
-    height: 8px;
-    background: #4ade80;
-    border-radius: 50%;
-    box-shadow: 0 0 12px #4ade80;
+.service-icon{
+  width:42px;
+  height:42px;
+  border:1px solid #00e59922;
+  background:#00e59909;
+  display:grid;
+  place-items:center;
+  border-radius:9px;
+  color:var(--green);
+  font-size:18px;
+  margin-bottom:19px;
 }
 
-.hero h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(48px, 8vw, 90px);
-    line-height: 1.05;
-    letter-spacing: -4px;
-    margin-bottom: 20px;
+.service-card h3{
+  font-size:14px;
+  margin-bottom:11px;
 }
 
-.gradient-text {
-    background: linear-gradient(90deg, #c084fc, #818cf8, #22d3ee);
-    -webkit-background-clip: text;
-    color: transparent;
+.service-card p{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.9;
 }
 
-.hero p {
-    max-width: 650px;
-    color: var(--muted);
-    line-height: 1.8;
-    font-size: 17px;
-    margin-bottom: 35px;
+.service-number{
+  position:absolute;
+  top:20px;
+  right:20px;
+  color:#4c5a50;
+  font-family:var(--heading);
+  font-size:10px;
 }
 
-.hero-buttons {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
+/* SKILLS */
+
+.skills{
+  background:#080c09;
+  border-top:1px solid #ffffff06;
+  border-bottom:1px solid #ffffff06;
 }
 
-.btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 15px 23px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    transition: 0.3s;
+.skill-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
 }
 
-.btn-primary {
-    background: linear-gradient(135deg, #9333ea, #6d28d9);
-    color: white;
-    box-shadow: 0 8px 35px rgba(124,58,237,0.2);
+.skill-row{
+  padding:19px 20px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#0b100c;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  transition:.3s;
 }
 
-.btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 35px rgba(124,58,237,0.45);
+.skill-row:hover{
+  border-color:#00e59944;
 }
 
-.btn-secondary {
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.03);
+.skill-name{
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 
-.btn-secondary:hover {
-    border-color: var(--purple);
-    transform: translateY(-3px);
+.skill-name span{
+  color:var(--green);
+  font-size:15px;
 }
 
-.hero-bottom {
-    margin-top: 80px;
-    display: flex;
-    align-items: center;
-    gap: 35px;
-    color: #858796;
-    font-size: 12px;
+.skill-name h3{
+  font-size:12px;
 }
 
-.hero-bottom span {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+.skill-row small{
+  color:var(--muted);
+  font-size:9px;
 }
+
+/* PROJECTS */
 
-/* Sections */
+.projects-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
+}
 
-section {
-    padding: 110px 0;
+.project-card{
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#0b100c;
+  overflow:hidden;
+  transition:.3s;
 }
 
-.section-label {
-    color: var(--purple);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 15px;
+.project-card:hover{
+  border-color:#00e59944;
+  transform:translateY(-4px);
 }
 
-.section-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(32px, 5vw, 55px);
-    letter-spacing: -2px;
-    margin-bottom: 20px;
+.project-art{
+  height:220px;
+  background:
+    radial-gradient(circle at 70% 30%,#00e59919,transparent 45%),
+    #080d09;
+  border-bottom:1px solid var(--border);
+  display:grid;
+  place-items:center;
+  position:relative;
+  overflow:hidden;
 }
 
-.section-desc {
-    color: var(--muted);
-    max-width: 650px;
-    line-height: 1.8;
-    margin-bottom: 50px;
+.project-art::before{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border:1px solid #00e59917;
+  transform:rotate(45deg);
 }
 
-/* About */
+.project-art::after{
+  content:"";
+  position:absolute;
+  width:140px;
+  height:140px;
+  border:1px solid #00e59919;
+  transform:rotate(45deg);
+}
 
-.about-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 25px;
+.project-placeholder{
+  position:relative;
+  z-index:1;
+  text-align:center;
 }
 
-.about-card,
-.info-card {
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    background: linear-gradient(145deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
-    padding: 35px;
+.project-placeholder h3{
+  font-family:var(--heading);
+  font-size:30px;
+  letter-spacing:-1px;
+  color:#d8e7dc;
 }
 
-.about-card p {
-    color: var(--muted);
-    line-height: 1.9;
-    margin-bottom: 18px;
+.project-placeholder small{
+  color:var(--green);
+  letter-spacing:3px;
+  font-size:9px;
 }
 
-.info-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 25px;
+.project-info{
+  padding:21px;
 }
 
-.info-item {
-    display: flex;
-    gap: 15px;
-    align-items: center;
+.project-info h3{
+  font-size:15px;
+  margin-bottom:8px;
 }
 
-.info-icon {
-    width: 45px;
-    height: 45px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: rgba(168,85,247,0.12);
-    font-size: 20px;
+.project-info p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
 }
+
+/* CONTACT */
 
-.info-item small {
-    display: block;
-    color: var(--muted);
-    margin-bottom: 5px;
+.contact{
+  background:linear-gradient(180deg,transparent,#00e59906);
 }
 
-.info-item h3 {
-    font-size: 15px;
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
 }
 
-/* Skills */
+.contact-box{
+  border:1px solid var(--border);
+  background:#0b100c;
+  border-radius:12px;
+  padding:30px;
+}
 
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+.contact-box h2{
+  font-family:var(--heading);
+  font-size:29px;
+  letter-spacing:-1px;
+  margin-bottom:13px;
 }
 
-.skill-card {
-    padding: 30px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    transition: 0.35s;
-    position: relative;
-    overflow: hidden;
+.contact-box > p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+  margin-bottom:25px;
 }
 
-.skill-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(168,85,247,0.45);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+.contact-link{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+  transition:.3s;
 }
 
-.skill-icon {
-    font-size: 30px;
-    margin-bottom: 20px;
+.contact-link:last-child{
+  border-bottom:0;
 }
 
-.skill-card h3 {
-    font-size: 20px;
-    margin-bottom: 12px;
+.contact-link:hover{
+  transform:translateX(4px);
 }
 
-.skill-card p {
-    color: var(--muted);
-    line-height: 1.7;
-    font-size: 14px;
+.contact-icon{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:1px solid #00e59922;
+  border-radius:9px;
+  color:var(--green);
+  font-size:15px;
 }
 
-.skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 20px;
+.contact-link small{
+  display:block;
+  color:var(--muted);
+  font-size:9px;
+  margin-bottom:4px;
 }
 
-.skill-tags span {
-    font-size: 11px;
-    color: #c9a8ff;
-    background: rgba(168,85,247,0.08);
-    border: 1px solid rgba(168,85,247,0.15);
-    padding: 7px 10px;
-    border-radius: 6px;
+.contact-link h4{
+  font-size:11px;
+  font-weight:500;
+  overflow-wrap:anywhere;
 }
 
-/* Projects */
+.contact-cta{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  background:
+    radial-gradient(circle at top right,#00e59912,transparent 60%),
+    #0b100c;
+}
 
-.project-box {
-    border: 1px solid var(--border);
-    background: linear-gradient(135deg, rgba(168,85,247,0.07), rgba(34,211,238,0.03));
-    border-radius: 20px;
-    padding: 55px 30px;
-    text-align: center;
+.contact-cta .big-icon{
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border:1px solid #00e59933;
+  border-radius:13px;
+  color:var(--green);
+  font-size:23px;
+  margin-bottom:22px;
 }
 
-.project-box h3 {
-    font-size: 25px;
-    margin-bottom: 12px;
+.contact-cta h2{
+  font-size:32px;
 }
 
-.project-box p {
-    color: var(--muted);
-    margin-bottom: 25px;
+.contact-cta p{
+  max-width:350px;
 }
 
-/* Contact */
+/* FOOTER */
 
-.contact-box {
-    border: 1px solid rgba(168,85,247,0.25);
-    background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(34,211,238,0.04));
-    border-radius: 25px;
-    padding: 60px 40px;
-    text-align: center;
+footer{
+  border-top:1px solid var(--border);
+  padding:25px 0;
 }
 
-.contact-box h2 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: clamp(30px, 5vw, 55px);
-    margin-bottom: 15px;
+.footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
 }
 
-.contact-box p {
-    color: var(--muted);
-    margin-bottom: 30px;
+.footer-social{
+  display:flex;
+  gap:18px;
 }
 
-.contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
+.footer-social a{
+  font-size:10px;
+  color:var(--muted);
+  transition:.3s;
 }
 
-.contact-links a {
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.04);
-    padding: 13px 18px;
-    border-radius: 10px;
-    font-size: 13px;
-    transition: 0.3s;
+.footer-social a:hover{
+  color:var(--green);
 }
 
-.contact-links a:hover {
-    border-color: var(--purple);
-    background: rgba(168,85,247,0.1);
-    transform: translateY(-3px);
+.copyright{
+  color:#68736b;
+  font-size:9px;
 }
 
-/* Footer */
+/* SCROLL REVEAL */
 
-footer {
-    padding: 30px 0;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    color: #777988;
-    font-size: 12px;
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .7s,transform .7s;
 }
 
-footer span {
-    color: var(--purple);
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
 }
 
-/* Animations */
+/* ANIMATIONS */
 
-.reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
 }
+
+@keyframes blink{
+  0%,100%{opacity:1}
+  50%{opacity:.4}
+}
+
+/* TABLET */
 
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
+@media(max-width:950px){
+  .hero-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .hero-visual{
+    transform:scale(.85);
+  }
+
+  .services-grid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .about-grid{
+    grid-template-columns:1fr 1fr;
+  }
 }
+
+/* MOBILE */
+
+@media(max-width:700px){
 
-/* Mobile */
+  .nav-inner{
+    height:70px;
+  }
 
-@media (max-width: 768px) {
+  .nav-contact{
+    display:none;
+  }
 
-    .navbar {
-        height: 70px;
-    }
+  .menu-btn{
+    display:block;
+  }
 
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        flex-direction: column;
-        gap: 0;
-        background: #0c0d13;
-        border-bottom: 1px solid var(--border);
-        padding: 15px 5%;
-    }
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    border:none;
+    border-bottom:1px solid var(--border);
+    border-radius:0;
+    background:#060a07;
+    flex-direction:column;
+    align-items:stretch;
+    padding:15px 5%;
+  }
 
-    .nav-links.show {
-        display: flex;
-    }
+  .nav-links.show{
+    display:flex;
+  }
 
-    .nav-links li a {
-        display: block;
-        padding: 16px 0;
-    }
+  .nav-links a{
+    padding:14px;
+  }
 
-    .nav-btn {
-        display: none;
-    }
+  .hero{
+    padding:125px 0 45px;
+    min-height:auto;
+  }
 
-    .menu-toggle {
-        display: block;
-    }
+  .hero-grid{
+    grid-template-columns:1fr;
+  }
 
-    .hero h1 {
-        letter-spacing: -2px;
-    }
+  .hero h1{
+    font-size:58px;
+    letter-spacing:-3px;
+  }
 
-    .hero p {
-        font-size: 15px;
-    }
+  .hero-subtitle{
+    font-size:15px;
+  }
 
-    .hero-bottom {
-        margin-top: 50px;
-        gap: 15px;
-        flex-wrap: wrap;
-    }
+  .hero-desc{
+    font-size:12px;
+  }
 
-    section {
-        padding: 80px 0;
-    }
+  .hero-visual{
+    height:390px;
+    transform:scale(.85);
+    margin:-15px 0;
+  }
 
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
+  .stats{
+    gap:20px;
+  }
 
-    .skills-grid {
-        grid-template-columns: 1fr;
-    }
+  .stat h3{
+    font-size:17px;
+  }
 
-    .about-card,
-    .info-card,
-    .skill-card {
-        padding: 25px;
-    }
+  section{
+    padding:70px 0;
+  }
 
-    .contact-box {
-        padding: 40px 20px;
-    }
+  .about-grid{
+    grid-template-columns:1fr;
+  }
+
+  .about-visual{
+    min-height:250px;
+  }
+
+  .about-content h2{
+    font-size:29px;
+  }
+
+  .services-grid{
+    grid-template-columns:1fr;
+  }
+
+  .service-card{
+    min-height:auto;
+  }
+
+  .skill-list{
+    grid-template-columns:1fr;
+  }
+
+  .projects-grid{
+    grid-template-columns:1fr;
+  }
+
+  .project-art{
+    height:190px;
+  }
+
+  .contact-grid{
+    grid-template-columns:1fr;
+  }
+
+  .contact-box{
+    padding:23px;
+  }
+
+  .contact-box h2{
+    font-size:26px;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .footer-social{
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+}
+
+@media(max-width:380px){
+  .hero h1{
+    font-size:48px;
+  }
+
+  .hero-visual{
+    transform:scale(.72);
+    margin:-45px 0;
+  }
+
+  .stats{
+    gap:13px;
+  }
+
+  .btn{
+    padding:12px 15px;
+  }
 }
 
+@media(prefers-reduced-motion:reduce){
+  *{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+
+  .reveal{
+    opacity:1;
+    transform:none;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
-<nav>
-    <div class="container navbar">
+<div class="bg-glow glow1"></div>
+<div class="bg-glow glow2"></div>
 
-        <a href="#home" class="logo">Sufiyan<span>.</span></a>
+<!-- NAVIGATION -->
 
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+<nav class="navbar">
+  <div class="nav-inner">
 
-        <a href="#contact" class="nav-btn">Let's Talk ↗</a>
+    <a href="#home" class="brand">
+      <div class="brand-icon">SM</div>
+      <div class="brand-name">
+        Sufiyan Malik
+        <small>Digital Growth Specialist</small>
+      </div>
+    </a>
 
-        <button class="menu-toggle" id="menuToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
 
-    </div>
+    <a href="#contact" class="nav-contact">Let's Talk ↗</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+  </div>
 </nav>
 
 
 <!-- HERO -->
+
 <header class="hero" id="home">
-    <div class="container">
+  <div class="container hero-grid">
 
-        <div class="hero-content reveal">
+    <div class="hero-content reveal">
 
-            <div class="badge">
-                <span class="dot"></span>
-                Available for new opportunities
-            </div>
+      <div class="availability">
+        <span class="dot"></span>
+        Available for opportunities
+      </div>
 
-            <h1>
-                Hi, I'm <br>
-                <span class="gradient-text">Sufiyan Malik.</span>
-            </h1>
+      <h1>
+        Growing Brands.<br>
+        <span class="green-text">Building Digital.</span>
+      </h1>
 
-            <p>
-                Digital Marketer & Web Developer helping brands build
-                a powerful online presence, reach the right audience,
-                and turn ideas into digital growth.
-            </p>
+      <div class="hero-subtitle">
+        Digital Marketer & Web Developer
+      </div>
 
-            <div class="hero-buttons">
-                <a href="#contact" class="btn btn-primary">
-                    Let's Work Together ↗
-                </a>
+      <p class="hero-desc">
+        I help businesses build a stronger digital presence through
+        strategic marketing, creative websites and performance-driven advertising.
+      </p>
 
-                <a href="#skills" class="btn btn-secondary">
-                    Explore My Skills ↓
-                </a>
-            </div>
+      <div class="hero-buttons">
+        <a href="#services" class="btn btn-green">Explore Services ↗</a>
+        <a href="#contact" class="btn btn-outline">Let's Connect</a>
+      </div>
 
-            <div class="hero-bottom">
-                <span>✦ Digital Marketing</span>
-                <span>✦ Web Development</span>
-                <span>✦ Growth Strategy</span>
-            </div>
-
+      <div class="stats">
+        <div class="stat">
+          <h3>04+</h3>
+          <p>Core Services</p>
         </div>
+        <div class="stat">
+          <h3>360°</h3>
+          <p>Digital Strategy</p>
+        </div>
+        <div class="stat">
+          <h3>∞</h3>
+          <p>Growth Mindset</p>
+        </div>
+      </div>
 
     </div>
+
+    <div class="hero-visual reveal">
+
+      <div class="visual-grid"></div>
+      <div class="visual-glow"></div>
+
+      <div class="profile-card">
+
+        <div class="profile-top">
+          <small>PERSONAL BRAND / 2026</small>
+          <span>● ONLINE</span>
+        </div>
+
+        <div class="profile-art">
+          <div class="profile-fallback">SM</div>
+        </div>
+
+        <div class="profile-bottom">
+          <h3>Sufiyan Malik</h3>
+          <p>Marketing • Strategy • Development</p>
+        </div>
+
+      </div>
+
+      <div class="float-chip chip1">
+        <small>Digital Marketing</small>
+        <h4>Growth Focus ↗</h4>
+      </div>
+
+      <div class="float-chip chip2">
+        <small>Web Development</small>
+        <h4>Creative Solutions</h4>
+      </div>
+
+    </div>
+
+  </div>
 </header>
 
 
 <!-- ABOUT -->
-<section id="about">
-    <div class="container reveal">
 
-        <div class="section-label">About Me</div>
+<section class="about" id="about">
+  <div class="container about-grid reveal">
 
-        <h2 class="section-title">
-            Turning ideas into <span class="gradient-text">digital impact.</span>
-        </h2>
-
-        <p class="section-desc">
-            I believe creativity and strategy together can make brands stand out.
-        </p>
-
-        <div class="about-grid">
-
-            <div class="about-card">
-
-                <p>
-                    I'm Sufiyan Malik, a digital marketing enthusiast and web
-                    developer passionate about helping businesses grow online.
-                </p>
-
-                <p>
-                    I explore the world of SEO, social media marketing,
-                    website development, and paid advertising to create
-                    meaningful digital experiences and measurable growth.
-                </p>
-
-                <p>
-                    My goal is to keep learning, experiment with new ideas,
-                    and build digital solutions that don't just look good
-                    but deliver real value.
-                </p>
-
-            </div>
-
-            <div class="info-card">
-
-                <div class="info-item">
-                    <div class="info-icon">🚀</div>
-                    <div>
-                        <small>Focus</small>
-                        <h3>Digital Growth</h3>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <div class="info-icon">💻</div>
-                    <div>
-                        <small>Expertise</small>
-                        <h3>Marketing & Development</h3>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <div class="info-icon">🎯</div>
-                    <div>
-                        <small>Mindset</small>
-                        <h3>Creative & Result-Oriented</h3>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
+    <div class="about-visual">
+      <div class="about-monogram">SM</div>
+      <small>CREATIVE • STRATEGIC • DIGITAL</small>
     </div>
-</section>
 
+    <div class="about-content">
 
-<!-- SKILLS -->
-<section id="skills">
-    <div class="container reveal">
+      <div class="section-label">01 — ABOUT ME</div>
 
-        <div class="section-label">My Expertise</div>
+      <h2>More than marketing.<br><span class="green-text">A mindset for growth.</span></h2>
 
-        <h2 class="section-title">
-            What I <span class="gradient-text">do best.</span>
-        </h2>
-
-        <p class="section-desc">
-            Digital skills designed to improve visibility, build audiences,
-            generate leads, and grow businesses online.
-        </p>
-
-        <div class="skills-grid">
-
-            <!-- SEO -->
-            <div class="skill-card">
-                <div class="skill-icon">🔎</div>
-                <h3>SEO Marketing</h3>
-                <p>
-                    Improving website visibility on search engines through
-                    keyword research, on-page optimization, and SEO strategy.
-                </p>
-
-                <div class="skill-tags">
-                    <span>Keyword Research</span>
-                    <span>On-Page SEO</span>
-                    <span>Off-Page SEO</span>
-                </div>
-            </div>
-
-            <!-- SMM -->
-            <div class="skill-card">
-                <div class="skill-icon">📱</div>
-                <h3>Social Media Marketing</h3>
-                <p>
-                    Building brand awareness, engaging audiences, and creating
-                    effective social media strategies for business growth.
-                </p>
-
-                <div class="skill-tags">
-                    <span>Social Strategy</span>
-                    <span>Content Planning</span>
-                    <span>Brand Awareness</span>
-                </div>
-            </div>
-
-            <!-- Web -->
-            <div class="skill-card">
-                <div class="skill-icon">💻</div>
-                <h3>Website Development</h3>
-                <p>
-                    Designing responsive, modern, and user-friendly websites
-                    that create a strong digital presence.
-                </p>
-
-                <div class="skill-tags">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>JavaScript</span>
-                    <span>Responsive Design</span>
-                </div>
-            </div>
-
-            <!-- Ads -->
-            <div class="skill-card">
-                <div class="skill-icon">📈</div>
-                <h3>Paid Advertising</h3>
-                <p>
-                    Creating targeted ad campaigns to reach potential customers,
-                    increase conversions, and maximize advertising results.
-                </p>
-
-                <div class="skill-tags">
-                    <span>Google Ads</span>
-                    <span>Meta Ads</span>
-                    <span>Campaign Strategy</span>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- PROJECTS -->
-<section id="projects">
-    <div class="container reveal">
-
-        <div class="section-label">My Work</div>
-
-        <h2 class="section-title">
-            Selected <span class="gradient-text">projects.</span>
-        </h2>
-
-        <p class="section-desc">
-            A showcase of projects, experiments, and digital work.
-        </p>
-
-        <div class="project-box">
-
-            <div class="skill-icon">✦</div>
-
-            <h3>Something great is coming.</h3>
-
-            <p>
-                My projects and case studies will be showcased here soon.
-            </p>
-
-            <a href="#contact" class="btn btn-secondary">
-                Connect With Me ↗
-            </a>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- CONTACT -->
-<section id="contact">
-    <div class="container reveal">
-
-        <div class="contact-box">
-
-            <div class="section-label">Get In Touch</div>
-
-            <h2>
-                Let's build something <br>
-                <span class="gradient-text">great together.</span>
-            </h2>
-
-            <p>
-                Have a project, business idea, or collaboration in mind?
-                Let's connect and make it happen.
-            </p>
-
-            <div class="contact-links">
-
-                <a href="tel:+918809616252">
-                    📞 Call Me
-                </a>
-
-                <a href="mailto:sufiyanmalik4411@gmail.com">
-                    ✉ Email Me
-                </a>
-
-                <a href="https://instagram.com/lucky_malik_50"
-                   target="_blank" rel="noopener noreferrer">
-                    📷 Instagram
-                </a>
-
-                <a href="https://wa.me/918809616252"
-                   target="_blank" rel="noopener noreferrer">
-                    💬 WhatsApp
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-
-<!-- FOOTER -->
-<footer>
-    <div class="container">
-        © 2026 <span>Sufiyan Malik</span>. Crafted with passion.
-    </div>
-</footer>
-
-
-<script>
-
-// Mobile Menu
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("show");
-
-    menuToggle.textContent =
-        navLinks.classList.contains("show") ? "✕" : "☰";
-});
-
-// Close mobile menu on click
-document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("show");
-        menuToggle.textContent = "☰";
-    });
-});
-
-// Scroll reveal animation
-const observer = new IntersectionObserver((entries) => {
-
-    entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-            observer.unobserve(entry.target);
-        }
-
-    });
-
-}, {
-    threshold: 0.15
-});
-
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
-
-</script>
-
-</body>
-</html>
+      <p>
+        I'm Sufiyan Malik, a digital marketer and we
