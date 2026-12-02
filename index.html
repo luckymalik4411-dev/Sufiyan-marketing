@@ -132,17 +132,301 @@ section{padding:95px 0}
 .project-info p{font-size:11px;color:var(--muted);line-height:1.9}
 
 /* CONTACT */
-.contact{background:radial-gradient(ellipse at 20% 20%,#26384a,transparent 50%),linear-gradient(135deg,#111b29,#080b12)}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.contact-box{padding:29px;border:1px solid var(--border);border-radius:12px;background:linear-gradient(145deg,#172333,#101925)}
-.contact-box h2{font-family:var(--heading);font-size:21px;margin-bottom:13px}
-.contact-box>p{font-size:11px;line-height:1.9;color:var(--muted);margin-bottom:22px}
-.contact-link{display:flex;align-items:center;gap:13px;padding:14px 0;border-top:1px solid var(--border)}
-.contact-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:#c6a96b18;color:var(--gold2)}
-.contact-link small{display:block;color:var(--muted);font-size:9px;margin-bottom:4px}
-.contact-link h4{font-size:11px;font-weight:500}
-.contact-cta{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-.big-icon{width:50px;height:50px;border-radius:10px;background:linear-gradient(135deg,#e4cb96,#a88a4e);color:#111;display:grid;place-items:center;font-size:24px;margin-bottom:20px}
+
+<!-- PREMIUM FOOTER -->
+<footer class="premium-footer">
+  <div class="container">
+
+    <div class="footer-main">
+
+      <!-- BRAND -->
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <div class="brand-icon">SM</div>
+          <div class="brand-name">
+            Sufiyan Malik
+            <small>Digital Growth Specialist</small>
+          </div>
+        </a>
+
+        <p>
+          Helping brands grow through digital marketing,
+          SEO, creative strategies and modern web experiences.
+        </p>
+
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/" target="_blank">in</a>
+          <a href="https://www.instagram.com/" target="_blank">IG</a>
+          <a href="https://www.facebook.com/" target="_blank">FB</a>
+        </div>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#services">What I Do</a>
+        <a href="#skills">My Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <!-- LOCATION MAP -->
+      <div class="footer-map">
+        <h3>My Location</h3>
+        <p>Find my location on the map.</p>
+
+        <iframe
+          src="https://www.google.com/maps?q=Muzaffarpur,Bihar,India&output=embed"
+          width="100%"
+          height="180"
+          style="border:0;border-radius:10px;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Location map">
+        </iframe>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Muzaffarpur+Bihar+India"
+          target="_blank"
+          class="map-link">
+          Open in Google Maps ↗
+        </a>
+      </div>
+
+      <!-- SEND MESSAGE -->
+      <div class="footer-message">
+        <h3>Send a Message</h3>
+        <p>Have a project or business idea? Let's talk.</p>
+
+        <form id="footerMessageForm">
+          <input
+            type="text"
+            id="senderName"
+            placeholder="Your Name"
+            required>
+
+          <input
+            type="email"
+            id="senderEmail"
+            placeholder="Your Email"
+            required>
+
+          <textarea
+            id="senderMessage"
+            placeholder="Write your message..."
+            rows="3"
+            required></textarea>
+
+          <button type="submit" class="footer-send-btn">
+            Send Message ↗
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="footerYear"></span> Sufiyan Malik. All Rights Reserved.</p>
+      <p>Designed with <span class="gold">♥</span> by Sufiyan Malik</p>
+    </div>
+
+  </div>
+</footer>
+
+<style>
+.premium-footer{
+  background:linear-gradient(135deg,#080b12,#111b29,#080b12);
+  border-top:1px solid rgba(198,169,107,.25);
+  padding:65px 0 20px;
+}
+
+.footer-main{
+  display:grid;
+  grid-template-columns:1.2fr .7fr 1.2fr 1fr;
+  gap:30px;
+  padding-bottom:45px;
+}
+
+.premium-footer h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:15px;
+  margin-bottom:17px;
+  color:#e4cb96;
+}
+
+.footer-brand p,
+.footer-map p,
+.footer-message p{
+  color:#a0a8b5;
+  font-size:11px;
+  line-height:1.9;
+  margin:18px 0;
+}
+
+.footer-social{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+
+.footer-social a{
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(198,169,107,.3);
+  border-radius:7px;
+  color:#e4cb96;
+  font-size:10px;
+  transition:.3s;
+}
+
+.footer-social a:hover{
+  background:#c6a96b;
+  color:#080b12;
+}
+
+.footer-links{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.footer-links a{
+  color:#a0a8b5;
+  font-size:11px;
+  transition:.3s;
+}
+
+.footer-links a:hover,
+.map-link:hover{
+  color:#e4cb96;
+  padding-left:4px;
+}
+
+.footer-map iframe{
+  display:block;
+  filter:grayscale(35%);
+  border:1px solid rgba(198,169,107,.3)!important;
+}
+
+.map-link{
+  display:inline-block;
+  color:#c6a96b;
+  font-size:10px;
+  margin-top:12px;
+}
+
+.footer-message input,
+.footer-message textarea{
+  display:block;
+  width:100%;
+  padding:12px;
+  margin-bottom:10px;
+  border:1px solid rgba(198,169,107,.2);
+  border-radius:6px;
+  background:#101925;
+  color:white;
+  font-family:inherit;
+  font-size:11px;
+  outline:none;
+}
+
+.footer-message input:focus,
+.footer-message textarea:focus{
+  border-color:#c6a96b;
+}
+
+.footer-message textarea{
+  resize:vertical;
+}
+
+.footer-send-btn{
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:6px;
+  background:linear-gradient(135deg,#e4cb96,#a88a4e);
+  color:#10131a;
+  font-weight:700;
+  font-size:11px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.footer-send-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px #c6a96b30;
+}
+
+.footer-bottom{
+  border-top:1px solid rgba(198,169,107,.16);
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.footer-bottom p{
+  font-size:10px;
+  color:#8994a3;
+}
+
+.footer-bottom .gold{
+  color:#e4cb96;
+}
+
+@media(max-width:950px){
+  .footer-main{
+    grid-template-columns:1fr 1fr;
+  }
+}
+
+@media(max-width:550px){
+  .premium-footer{
+    padding:50px 0 20px;
+  }
+
+  .footer-main{
+    grid-template-columns:1fr;
+    gap:35px;
+  }
+
+  .footer-bottom{
+    flex-direction:column;
+    text-align:center;
+  }
+}
+</style>
+
+<script>
+document.getElementById("footerYear").textContent =
+  new Date().getFullYear();
+
+document.getElementById("footerMessageForm")
+.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("senderName").value.trim();
+  const email = document.getElementById("senderEmail").value.trim();
+  const message = document.getElementById("senderMessage").value.trim();
+
+  const yourEmail = "your.email@example.com";
+
+  const subject = encodeURIComponent("Portfolio Message from " + name);
+  const body = encodeURIComponent(
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\n\nMessage:\n" + message
+  );
+
+  window.location.href =
+    "mailto:" + yourEmail + "?subject=" + subject + "&body=" + body;
+});
+</script>
 
 /* FOOTER */
 footer{padding:27px 0;background:#070a10;border-top:1px solid var(--border)}
